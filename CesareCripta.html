@@ -19,7 +19,6 @@
       for (var i = 0; i < frase.length; i++) {
         var numero = frase.charCodeAt(i);
 
-        // Lo switch controlla il risultato della condizione (true o false)
         switch (numero >= 65 && numero <= 90) {
           case true:
             numero = numero + spostamento;
@@ -30,7 +29,7 @@
             break;
 
           case false:
-            // Se non è una lettera (es. spazio o punto), non fa nulla
+            
             break;
         }
 
