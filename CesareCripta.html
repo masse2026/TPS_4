@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+  Frase: <input type="text" id="frase"><br><br>
+  Scostamento: <input type="number" id="scostamento" value="3"><br><br>
+  <button onclick="cripta()">Cripta</button>
+
+  <p>Risultato: <b id="risultato"></b></p>
+
+  <script>
+    function cripta() {
+      var alfabeto = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      var frase = document.getElementById("frase").value;
+      var spostamento = Number(document.getElementById("scostamento").value);
+      var risultato = "";
+
+      frase = frase.toUpperCase();
+
+      // Scorre ogni lettera della frase
+      for (var i = 0; i < frase.length; i++) {
+        var lettera = frase[i];
+        var trovata = false;
+
+        // Cerca la lettera nell'alfabeto
+        for (var j = 0; j < 26; j++) {
+          if (lettera == alfabeto[j]) {
+            var nuovaPosizione = j + spostamento;
+            
+            // Se supera la Z (26), ricomincia da capo
+            while (nuovaPosizione >= 26) {
+              nuovaPosizione = nuovaPosizione - 26;
+            }
+
+            risultato = risultato + alfabeto[nuovaPosizione];
+            trovata = true;
+          }
+        }
+
+        // Se non è nell'alfabeto (es. spazio o punto), la lascia uguale
+        if (trovata == false) {
+          risultato = risultato + lettera;
+        }
+      }
+
+      document.getElementById("risultato").innerHTML = risultato;
+    }
+  </script>
+
+</body>
+</html>
