@@ -1,62 +1,75 @@
 <!DOCTYPE html>
 <html>
+<body>
 
   <h2>4. Riepilogo Dati</h2>
 
   <h3>Dati di Fatturazione</h3>
-  <p id="riepilogoFatturazione"></p>
+  <p id="riepilogoFatturazione">Nessun dato salvato.</p>
 
   <h3>Dati Personali</h3>
-  <p id="riepilogoPersonale"></p>
+  <p id="riepilogoPersonale">Nessun dato salvato.</p>
 
   <h3>Dati di Spedizione</h3>
-  <p id="riepilogoSpedizione"></p>
+  <p id="riepilogoSpedizione">Nessun dato salvato.</p>
 
   <button onclick="cancellaTutto()">Cancella tutto</button><br><br>
 
-  <a href="https://masse2026.github.io/TPS_4/DatiFatturazione.html">Dati Fatturazione</a><br>
-  <a href="https://masse2026.github.io/TPS_4/DatiPersonali.html">Dati Personali</a><br>
-  <a href="https://masse2026.github.io/TPS_4/DatiSpedizione.html">Dati Spedizione</a>
+  <a href="https://github.io">Dati Fatturazione</a><br>
+  <a href="https://github.io">Dati Personali</a><br>
+  <a href="https://github.io">Dati Spedizione</a>
 
   <script>
-    function mostraRiepilogo() {
-      var strFatturazione = localStorage.getItem("datiFatturazione");
-      if (strFatturazione) {
+    var strFatturazione = localStorage.getItem("datiFatturazione");
+    switch (strFatturazione != null) {
+      case true:
         var arrF = strFatturazione.split("|");
         document.getElementById("riepilogoFatturazione").innerHTML = 
           "Indirizzo: <b>" + arrF[0] + "</b><br>" +
           "Città: <b>" + arrF[1] + "</b><br>" +
           "Nazione: <b>" + arrF[2] + "</b><br>" +
           "Codice Fiscale: <b>" + arrF[3] + "</b>";
-      }
+        break;
 
-      var strPersonale = localStorage.getItem("datiPersonali");
-      if (strPersonale) {
+      case false:
+        break;
+    }
+
+    var strPersonale = localStorage.getItem("datiPersonali");
+    switch (strPersonale != null) {
+      case true:
         var arrP = strPersonale.split("|");
         document.getElementById("riepilogoPersonale").innerHTML = 
           "Nome: <b>" + arrP[0] + "</b><br>" +
           "Cognome: <b>" + arrP[1] + "</b><br>" +
           "Età: <b>" + arrP[2] + "</b><br>" +
           "Sesso: <b>" + arrP[3] + "</b>";
-      }
+        break;
 
-      var strSpedizione = localStorage.getItem("datiSpedizione");
-      if (strSpedizione) {
+      case false:
+        break;
+    }
+
+    var strSpedizione = localStorage.getItem("datiSpedizione");
+    switch (strSpedizione != null) {
+      case true:
         var arrS = strSpedizione.split("|");
         document.getElementById("riepilogoSpedizione").innerHTML = 
           "Indirizzo: <b>" + arrS[0] + "</b><br>" +
           "Città: <b>" + arrS[1] + "</b><br>" +
           "Nazione: <b>" + arrS[2] + "</b>";
-      }
+        break;
+
+      case false:
+        break;
     }
 
     function cancellaTutto() {
       localStorage.clear();
-      document.getElementById("riepilogoFatturazione").innerHTML = "";
-      document.getElementById("riepilogoPersonale").innerHTML = "";
-      document.getElementById("riepilogoSpedizione").innerHTML = "";
+      document.getElementById("riepilogoFatturazione").innerHTML = "Nessun dato salvato.";
+      document.getElementById("riepilogoPersonale").innerHTML = "Nessun dato salvato.";
+      document.getElementById("riepilogoSpedizione").innerHTML = "Nessun dato salvato.";
     }
   </script>
 </body>
 </html>
-
