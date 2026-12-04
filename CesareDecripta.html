@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+  Frase: <input type="text" id="frase"><br><br>
+  Scostamento: <input type="number" id="scostamento" value="3"><br><br>
+  <button onclick="decripta()">Decripta</button>
+
+  <p>Risultato: <b id="risultato"></b></p>
+
+  <script>
+    function decripta() {
+      var frase = document.getElementById("frase").value;
+      var spostamento = Number(document.getElementById("scostamento").value);
+      var risultato = "";
+
+      frase = frase.toUpperCase();
+
+      for (var i = 0; i < frase.length; i++) {
+        var numero = frase.charCodeAt(i);
+
+        switch (numero >= 65 && numero <= 90) {
+          case true:
+            numero = numero - spostamento;
+            
+            while (numero < 65) {
+              numero = numero + 26;
+            }
+            break;
+
+          case false:
+            
+            break;
+        }
+
+        risultato = risultato + String.fromCharCode(numero);
+      }
+
+      document.getElementById("risultato").innerHTML = risultato;
+    }
+  </script>
+
+</body>
+</html>
