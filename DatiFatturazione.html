@@ -1,1 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+  <h2>1. Dati di Fatturazione</h2>
+  Indirizzo: <input type="text" id="indirizzo"><br><br>
+  Città: <input type="text" id="citta"><br><br>
+  Nazione: <input type="text" id="nazione"><br><br>
+  Codice Fiscale: <input type="text" id="cf"><br><br>
+
+  <button onclick="salvaDati()">Salva Dati</button>
+  <p id="messaggio"></p>
+
+  <a href="https://masse2026.github.io/TPS_4/DatiPersonali.html">Dati Personali</a><br>
+  <a href="https://masse2026.github.io/TPS_4/DatiSpedizione.html">Dati Spedizione</a><br>
+  <a href="https://masse2026.github.io/TPS_4/Riepilogo.html">Riepilogo</a>
+
+  <script>
+    function salvaDati() {
+      var indirizzo = document.getElementById("indirizzo").value;
+      var citta = document.getElementById("citta").value;
+      var nazione = document.getElementById("nazione").value;
+      var cf = document.getElementById("cf").value;
+
+      var datiFatturazione = [indirizzo, citta, nazione, cf];
+      localStorage.setItem("datiFatturazione", datiFatturazione.join("|"));
+
+      document.getElementById("messaggio").innerHTML = "Dati salvati!";
+    }
+  </script>
+</body>
+</html>
 
