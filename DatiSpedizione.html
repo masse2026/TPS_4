@@ -1,1 +1,31 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+  <h2>3. Dati di Spedizione</h2>
+  Indirizzo: <input type="text" id="indirizzo"><br><br>
+  Città: <input type="text" id="citta"><br><br>
+  Nazione: <input type="text" id="nazione"><br><br>
+
+  <button onclick="salvaDati()">Salva Dati</button>
+  <p id="messaggio"></p>
+
+  <a href="https://masse2026.github.io/TPS_4/DatiFatturazione.html">Dati Fatturazione</a><br>
+  <a href="https://masse2026.github.io/TPS_4/DatiPersonali.html">Dati Personali</a><br>
+  <a href="https://masse2026.github.io/TPS_4/Riepilogo.html">Riepilogo</a>
+
+  <script>
+    function salvaDati() {
+      var indirizzo = document.getElementById("indirizzo").value;
+      var citta = document.getElementById("citta").value;
+      var nazione = document.getElementById("nazione").value;
+
+      var datiSpedizione = [indirizzo, citta, nazione];
+      localStorage.setItem("datiSpedizione", datiSpedizione.join("|"));
+
+      document.getElementById("messaggio").innerHTML = "Dati salvati!";
+    }
+  </script>
+</body>
+</html>
 
